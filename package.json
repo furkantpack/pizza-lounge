@@ -1,0 +1,11 @@
+{
+  "name": "pizza-lounge-erkelenz",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=22.9.0" },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local local.cjs",
+    "dev": "npm start",
+    "test": "node --test test/pickup.test.cjs"
+  }
+}

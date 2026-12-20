@@ -1,0 +1,34 @@
+Pizza Lounge Erkelenz
+
+Yerel kullanım
+1. Node.js 22.9 veya daha yeni bir sürüm kullanın. Harici npm paketi gerekmez.
+2. Arşivi çıkarın. Terminalde package.json dosyasının bulunduğu klasöre girin.
+3. E-posta için .env.example dosyasını .env.local adıyla kopyalayın.
+   RESEND_API_KEY= satırına kendi anahtarınızı girin. Dosyayı paylaşmayın.
+   Anahtar olmadan menü ve sepet çalışır, gel-al isteği gönderilmez.
+4. npm start komutunu çalıştırın. http://127.0.0.1:3030 adresini açın.
+   Port doluysa .env.local içindeki PORT değerini değiştirin.
+5. npm test ile e-posta göndermeden sipariş kontrollerini çalıştırın.
+
+Vercel
+Proje kökü index.html, package.json ve api klasörünün bulunduğu dizindir.
+Framework olarak Other seçin. Derleme gerekmez. Statik dosyalar kök dizindedir.
+RESEND_API_KEY değerini Vercel Environment Variables bölümüne ekleyip dağıtın.
+E-posta işlevi için /api/pickup sunucu işlevinin de dağıtılması gerekir.
+Test göndericisi onboarding@resend.dev, alıcı pizzaerkelenz@gmail.com.
+Test göndericisi için Resend hesap adresi alıcıyla eşleşmelidir.
+Canlı kullanımda kendi alan adınızı Resend'de doğrulayıp api/pickup.js içindeki
+from alanını güncelleyin. Anahtarı tarayıcı koduna eklemeyin.
+
+Dosyalar
+index.html, style.css ve app.js arayüzü ve sipariş akışını içerir.
+menu.js ürünleri, fiyatları (sent), ek malzemeleri ve saatleri tanımlar.
+art.js ve assets/ çizimleri, logoyu, fotoğrafı ve yazı tiplerini içerir.
+api/pickup.js gel-al talebini doğrular ve Resend üzerinden e-posta iletir.
+local.cjs yerel sunucudur. test/ otomatik kontrolleri içerir.
+
+Kapsam
+Zentrum menüsü aktiftir. Oerather Mühlenfeld için adres ve yol tarifi vardır.
+Gel-al talebi e-posta ile iletilir. Restoran onayı ve sipariş veritabanı yoktur.
+Teslimat ve PayPal ekranları önizlemedir, ödeme alınmaz.
+Fotoğraf: https://images.unsplash.com/photo-1574071318508-1cdbab80d002
